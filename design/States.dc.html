@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:'Roboto Flex',system-ui,sans-serif;color:#cdd6f4}
+a{color:#cba6f7}a:hover{color:#b4befe}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1480px; box-sizing: border-box; padding: 80px; background: #11111b; font-family: 'Roboto Flex', system-ui, sans-serif; color: #cdd6f4; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 1100px">
+<h1 style="margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -1px">Island states</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #a6adc8">One surface that morphs between sizes. It hangs 10 px below the top edge, grows down and outward from its centre, and falls back to Idle when the event ends. Higher-priority states interrupt lower ones: Notification › OSD › Media › Idle.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Idle</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">340 × 40</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 340px; height: 40px; border-radius: 20px; background: #11111b; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 0 1px #313244">
+<div role="img" aria-label="Workspace 2 of 5" style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #7f849c"></span><span style="width: 24px; height: 8px; border-radius: 4px; background: #cba6f7"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #7f849c"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #45475a"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #45475a"></span></div>
+<span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">17:03</span>
+<div style="display: flex; gap: 8px; align-items: center; color: #cdd6f4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Wi-Fi connected"><path d="{{ ic.wifi }}"></path></svg><span style="font-size: 13px; font-weight: 500">78%</span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">Default. Workspaces · clock · Wi-Fi and battery.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Media · compact</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">380 × 40</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 380px; height: 40px; border-radius: 20px; background: #11111b; box-sizing: border-box; padding: 0 14px 0 8px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 1px #313244">
+<div aria-hidden="true" style="width: 26px; height: 26px; border-radius: 13px; background: #fab387; position: relative; overflow: hidden; flex: none"><div style="position: absolute; width: 28px; height: 28px; border-radius: 50%; background: #cba6f7; left: 9px; top: -10px"></div></div>
+<span style="font-size: 14px; font-weight: 600; flex: 1">Midnight Static <span style="font-weight: 400; color: #a6adc8">· Low Orbit</span></span>
+<div role="img" aria-label="Playing" style="display: flex; gap: 3px; align-items: center; height: 18px"><span style="width: 3px; height: 10px; border-radius: 2px; background: #cba6f7"></span><span style="width: 3px; height: 18px; border-radius: 2px; background: #cba6f7"></span><span style="width: 3px; height: 7px; border-radius: 2px; background: #cba6f7"></span><span style="width: 3px; height: 14px; border-radius: 2px; background: #cba6f7"></span></div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">An MPRIS player is playing. Bars follow the audio level.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Media · hover</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">440 × 176</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 440px; height: 176px; border-radius: 32px; background: #11111b; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 1px #313244">
+<div style="display: flex; gap: 14px; align-items: center">
+<div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 16px; background: #fab387; position: relative; overflow: hidden; flex: none"><div style="position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #cba6f7; left: 20px; top: -22px"></div><div style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: #11111b; left: 8px; top: 26px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 17px; font-weight: 600">Midnight Static</span><span style="font-size: 14px; color: #a6adc8">Low Orbit</span></div>
+<div style="display: flex; gap: 2px; align-items: center">
+<button aria-label="Previous" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: transparent; color: #cdd6f4; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.prev }}"></path></svg></button>
+<button aria-label="Pause" style="width: 52px; height: 44px; border-radius: 16px; border: 0; background: #cba6f7; color: #11111b; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="{{ ic.pause }}"></path></svg></button>
+<button aria-label="Next" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: transparent; color: #cdd6f4; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.next }}"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #a6adc8; font-variant-numeric: tabular-nums">
+<span>1:42</span>
+<svg width="100%" height="12" viewBox="0 0 300 12" preserveAspectRatio="none" role="img" aria-label="Playback 1:42 of 3:58" style="flex: 1; display: block"><path d="{{ wave }}" fill="none" stroke="#cba6f7" stroke-width="4" stroke-linecap="round"></path><path d="M136 6 H298" fill="none" stroke="#45475a" stroke-width="4" stroke-linecap="round"></path></svg>
+<span>3:58</span>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">Hover Media for 300 ms, or scroll on it to seek.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Notification</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">440 × 132</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 440px; height: 132px; border-radius: 32px; background: #11111b; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 1px #313244">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 20px; background: #403956; color: #cba6f7; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ic.msg }}"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0">
+<span style="font-size: 12px; color: #a6adc8">Telegram · now</span>
+<span style="font-size: 15px; font-weight: 600">Camille</span>
+<span style="font-size: 14px; color: #bac2de; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Are we still on for tonight? I booked the place at 20:30</span>
+</div>
+</div>
+<div style="display: flex; gap: 8px; justify-content: flex-end">
+<button style="height: 32px; border-radius: 16px; border: 0; background: #313244; color: #cdd6f4; font-size: 13px; font-weight: 600; padding: 0 16px">Mark as read</button>
+<button style="height: 32px; border-radius: 16px; border: 0; background: #cba6f7; color: #11111b; font-size: 13px; font-weight: 600; padding: 0 16px">Reply</button>
+</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">From the notification server. Collapses after 5 s unless hovered.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Volume OSD</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">320 × 48</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 320px; height: 48px; border-radius: 24px; background: #11111b; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 0 0 1px #313244">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cdd6f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.volume }}"></path></svg>
+<div role="img" aria-label="Volume 64 percent" style="flex: 1; display: flex; align-items: center; gap: 4px; height: 28px"><div style="width: 64%; height: 12px; border-radius: 6px 3px 3px 6px; background: #cba6f7"></div><div style="width: 4px; height: 28px; border-radius: 2px; background: #cba6f7; flex: none"></div><div style="flex: 1; height: 12px; border-radius: 3px 6px 6px 3px; background: #45475a"></div></div>
+<span style="width: 26px; text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">64</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">Volume keys or PipeWire change. Holds 1.5 s.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Brightness OSD</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">320 × 48</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 320px; height: 48px; border-radius: 24px; background: #11111b; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; box-shadow: 0 0 0 1px #313244">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f9e2af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.sun }}"></path></svg>
+<div role="img" aria-label="Brightness 80 percent" style="flex: 1; display: flex; align-items: center; gap: 4px; height: 28px"><div style="width: 80%; height: 12px; border-radius: 6px 3px 3px 6px; background: #f9e2af"></div><div style="width: 4px; height: 28px; border-radius: 2px; background: #f9e2af; flex: none"></div><div style="flex: 1; height: 12px; border-radius: 3px 6px 6px 3px; background: #45475a"></div></div>
+<span style="width: 26px; text-align: right; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">80</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">Brightness keys. Yellow accent tells it apart from volume.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Charging</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">300 × 40</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 300px; height: 40px; border-radius: 20px; background: #11111b; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 1px #313244">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#a6e3a1" stroke="#a6e3a1" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.bolt }}"></path></svg>
+<span style="font-size: 14px; font-weight: 600; flex: 1">Charging</span>
+<div role="img" aria-label="Battery 78 percent" style="width: 64px; height: 10px; border-radius: 5px; background: #313244; overflow: hidden"><div style="width: 78%; height: 100%; border-radius: 5px; background: #a6e3a1"></div></div>
+<span style="font-size: 14px; font-weight: 600; color: #a6e3a1; font-variant-numeric: tabular-nums">78%</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">Charger plugged in (UPower). Holds 3 s.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Low battery</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">360 × 40</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; padding-top: 10px; box-sizing: border-box">
+<div style="width: 360px; height: 40px; border-radius: 20px; background: #f38ba8; color: #11111b; box-sizing: border-box; padding: 0 6px 0 16px; display: flex; align-items: center; gap: 10px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.battery }}"></path></svg>
+<span style="font-size: 14px; font-weight: 600; flex: 1">12% · about 25 min left</span>
+<button style="height: 28px; border-radius: 14px; border: 0; background: #11111b; color: #f38ba8; font-size: 12px; font-weight: 600; padding: 0 12px">Power saver</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">At 15 % or less. Stays tinted until charging or dismissed.</p>
+</div>
+
+<div style="background: #181825; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 20px; font-weight: 600">Split · screen recording</h2><span style="font-family: 'Roboto Mono', monospace; font-size: 13px; color: #a6adc8">340 + 96 × 40</span></div>
+<div style="height: 240px; border-radius: 20px; background: #1e1e2e; display: flex; justify-content: center; align-items: flex-start; gap: 8px; padding-top: 10px; box-sizing: border-box">
+<div style="width: 340px; height: 40px; border-radius: 20px; background: #11111b; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 0 0 1px #313244">
+<div role="img" aria-label="Workspace 2 of 5" style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #7f849c"></span><span style="width: 24px; height: 8px; border-radius: 4px; background: #cba6f7"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #7f849c"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #45475a"></span><span style="width: 8px; height: 8px; border-radius: 4px; background: #45475a"></span></div>
+<span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums">17:03</span>
+<div style="display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cdd6f4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Wi-Fi connected"><path d="{{ ic.wifi }}"></path></svg><span style="font-size: 13px; font-weight: 500">78%</span></div>
+</div>
+<button aria-label="Stop recording, 00:42" style="width: 96px; height: 40px; border-radius: 20px; border: 0; background: #11111b; color: #cdd6f4; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 0 1px #313244; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums"><span style="width: 10px; height: 10px; border-radius: 5px; background: #f38ba8"></span>00:42</button>
+</div>
+<p style="margin: 0; font-size: 14px; color: #a6adc8">A second bubble splits off for live activities. Click to stop.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1480}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var wave = 'M2 6';
+    for (var x = 2; x < 124; x += 12) wave += ' q3 -4 6 0 q3 4 6 0';
+    return { ic: this.icons(), wave: wave };
+  }
+  icons() {
+    return {
+      wifi: 'M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 19.5h.01',
+      volume: 'M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
+      sun: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      bolt: 'M13 2L3 14h9l-1 8 10-12h-9z',
+      battery: 'M3 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM22 11v2M7 10v4',
+      msg: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      prev: 'M19 20L9 12l10-8zM5 19V5',
+      next: 'M5 4l10 8-10 8zM19 5v14',
+      pause: 'M8 5v14M16 5v14'
+    };
+  }
+}
+</script>
+</body>
+</html>

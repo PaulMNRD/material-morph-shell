@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop with launcher open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&amp;display=swap">
+<style>
+body{margin:0;font-family:'Roboto Flex',system-ui,sans-serif;color:#cdd6f4}
+a{color:#cba6f7}a:hover{color:#b4befe}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1920px; height: 1080px; position: relative; overflow: hidden; background: #1e1e2e; font-family: 'Roboto Flex', system-ui, sans-serif; color: #cdd6f4">
+
+<div aria-hidden="true" style="position: absolute; width: 1100px; height: 1100px; border-radius: 50%; background: #24243a; right: -280px; bottom: -520px"></div>
+<div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 140px; background: #222235; left: -120px; bottom: -80px; transform: rotate(18deg)"></div>
+<div aria-hidden="true" style="position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 28px solid #2a2a40; left: 300px; top: 220px"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(17, 17, 27, 0.45)"></div>
+
+<div style="position: absolute; top: 10px; left: 620px; width: 680px; box-sizing: border-box; background: #11111b; border-radius: 36px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5)">
+
+<label style="height: 56px; border-radius: 28px; background: #313244; display: flex; align-items: center; gap: 12px; padding: 0 20px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#cba6f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-4.3-4.3"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search apps</span>
+<input value="te" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #cdd6f4; font-size: 18px; outline: none">
+<span style="font-size: 13px; color: #a6adc8">4 results</span>
+</label>
+
+<div style="display: flex; gap: 8px; padding: 0 4px">
+<button style="height: 32px; border-radius: 8px; border: 0; background: #cba6f7; color: #11111b; font-size: 13px; font-weight: 600; padding: 0 14px">Apps</button>
+<button style="height: 32px; border-radius: 8px; border: 1px solid #585b70; background: transparent; color: #cdd6f4; font-size: 13px; font-weight: 500; padding: 0 14px">Windows</button>
+<button style="height: 32px; border-radius: 8px; border: 1px solid #585b70; background: transparent; color: #cdd6f4; font-size: 13px; font-weight: 500; padding: 0 14px">Clipboard</button>
+<button style="height: 32px; border-radius: 8px; border: 1px solid #585b70; background: transparent; color: #cdd6f4; font-size: 13px; font-weight: 500; padding: 0 14px">Emoji</button>
+<button style="height: 32px; border-radius: 8px; border: 1px solid #585b70; background: transparent; color: #cdd6f4; font-size: 13px; font-weight: 500; padding: 0 14px">Run</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 8px 16px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #a6adc8">Applications</p>
+
+<button style="height: 64px; border-radius: 20px; border: 0; background: #403956; color: #cdd6f4; display: flex; align-items: center; gap: 14px; padding: 0 14px; text-align: left">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #a6e3a1; color: #11111b; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6M12 19h8"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 16px; font-weight: 600">Terminal</span><span style="font-size: 13px; color: #bac2de">kitty · GPU terminal emulator</span></span>
+<span style="font-size: 12px; font-weight: 600; color: #11111b; background: #cba6f7; border-radius: 6px; padding: 4px 8px">↵</span>
+</button>
+
+<button style="height: 64px; border-radius: 20px; border: 0; background: transparent; color: #cdd6f4; display: flex; align-items: center; gap: 14px; padding: 0 14px; text-align: left">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #89b4fa; color: #11111b; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 16px; font-weight: 600">Text Editor</span><span style="font-size: 13px; color: #a6adc8">Edit plain text files</span></span>
+</button>
+
+<button style="height: 64px; border-radius: 20px; border: 0; background: transparent; color: #cdd6f4; display: flex; align-items: center; gap: 14px; padding: 0 14px; text-align: left">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #74c7ec; color: #11111b; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 16px; font-weight: 600">Telegram</span><span style="font-size: 13px; color: #a6adc8">Messaging</span></span>
+</button>
+
+<p style="margin: 10px 16px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #a6adc8">Actions</p>
+
+<button style="height: 56px; border-radius: 20px; border: 0; background: transparent; color: #cdd6f4; display: flex; align-items: center; gap: 14px; padding: 0 14px; text-align: left">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 20px; background: #313244; color: #cdd6f4; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"></path></svg></span>
+<span style="font-size: 15px; flex: 1">Run <span style="font-family: 'Roboto Mono', ui-monospace, monospace; color: #cba6f7">te</span> in terminal</span>
+</button>
+</div>
+
+<div style="display: flex; gap: 20px; justify-content: center; padding: 8px 0 4px; font-size: 12px; color: #a6adc8">
+<span><span style="color: #cdd6f4; font-weight: 600">↑ ↓</span> Navigate</span>
+<span><span style="color: #cdd6f4; font-weight: 600">↵</span> Open</span>
+<span><span style="color: #cdd6f4; font-weight: 600">Tab</span> Switch mode</span>
+<span><span style="color: #cdd6f4; font-weight: 600">Esc</span> Close</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

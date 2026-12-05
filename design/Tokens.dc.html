@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme tokens</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..800&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;font-family:'Roboto Flex',system-ui,sans-serif;color:#cdd6f4}
+a{color:#cba6f7}a:hover{color:#b4befe}
+</style>
+</helmet>
+<div style="width: 1200px; height: 1640px; box-sizing: border-box; padding: 80px; background: #11111b; font-family: 'Roboto Flex', system-ui, sans-serif; color: #cdd6f4; display: flex; flex-direction: column; gap: 44px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 56px; font-weight: 600; letter-spacing: -1px">Theme tokens</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #a6adc8">Catppuccin Mocha mapped onto Material 3 colour roles. Mauve is the single accent; semantic colours appear only for status.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Colour roles</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="16">
+<div style="background: #181825; border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 56px; border-radius: 14px; background: {{ r.hex }}; box-shadow: inset 0 0 0 1px #313244"></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 6px 6px">
+<span style="font-size: 14px; font-weight: 600">{{ r.role }}</span>
+<span style="font-size: 12px; color: #a6adc8">{{ r.ctp }} · <span style="font-family: 'Roboto Mono', monospace">{{ r.hex }}</span></span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Shape</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 40px; border-radius: 20px; background: #313244; flex: none"></div><span style="font-size: 14px"><b>Full</b> · compact island, on-tiles, buttons</span></div>
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 56px; border-radius: 36px 36px 28px 28px; background: #313244; flex: none"></div><span style="font-size: 14px"><b>36</b> · expanded island</span></div>
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 56px; border-radius: 28px; background: #313244; flex: none"></div><span style="font-size: 14px"><b>28</b> · cards inside the island</span></div>
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 56px; border-radius: 20px; background: #313244; flex: none"></div><span style="font-size: 14px"><b>20</b> · off-tiles, list rows</span></div>
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 48px; border-radius: 16px; background: #cba6f7; flex: none"></div><span style="font-size: 14px"><b>16</b> · primary action (play, power)</span></div>
+<div style="display: flex; align-items: center; gap: 16px"><div style="width: 88px; height: 32px; border-radius: 8px; background: #313244; flex: none"></div><span style="font-size: 14px"><b>8</b> · filter chips</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Type · Roboto Flex</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 28px; font-weight: 500">Headline</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #a6adc8">28 / 500</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 20px; font-weight: 600">Title</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #a6adc8">20 / 600</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 15px; font-weight: 600">Label · island text</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #a6adc8">15 / 600</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 14px">Body · secondary lines</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #a6adc8">14 / 400</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #a6adc8">Overline</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #a6adc8">12 / 600 caps</span></div>
+</div>
+</div>
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 600">Motion · the morph</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #181825; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Grow</span><span style="font-size: 14px; color: #a6adc8">Width, height, radius · 450 ms · emphasized</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #cba6f7">0.2, 0, 0, 1</span></div>
+<div style="background: #181825; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Shrink</span><span style="font-size: 14px; color: #a6adc8">Back to Idle · 350 ms · emphasized accelerate</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #cba6f7">0.3, 0, 0.8, 0.15</span></div>
+<div style="background: #181825; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; font-weight: 600">Content swap</span><span style="font-size: 14px; color: #a6adc8">Old fades out 100 ms; new fades and scales in from 0.92 over 200 ms, 150 ms in</span><span style="font-family: 'Roboto Mono', monospace; font-size: 12px; color: #cba6f7">0.05, 0.7, 0.1, 1</span></div>
+</div>
+<pre style="margin: 0; background: #181825; border-radius: 20px; padding: 20px; font-family: 'Roboto Mono', monospace; font-size: 13px; line-height: 1.6; color: #bac2de; white-space: pre">Behavior on implicitWidth {
+    NumberAnimation { duration: 450; easing.type: Easing.BezierSpline
+                      easing.bezierCurve: [0.2, 0, 0, 1, 1, 1] }
+}</pre>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { roles: [
+      { role: 'primary', ctp: 'Mauve', hex: '#cba6f7' },
+      { role: 'onPrimary', ctp: 'Crust', hex: '#11111b' },
+      { role: 'primaryContainer', ctp: 'Mauve 20% on Base', hex: '#403956' },
+      { role: 'secondary', ctp: 'Lavender', hex: '#b4befe' },
+      { role: 'surface · island', ctp: 'Crust', hex: '#11111b' },
+      { role: 'surfaceContainerLow', ctp: 'Mantle', hex: '#181825' },
+      { role: 'surfaceContainer', ctp: 'Base', hex: '#1e1e2e' },
+      { role: 'surfaceContainerHigh', ctp: 'Surface 0', hex: '#313244' },
+      { role: 'surfaceContainerHighest', ctp: 'Surface 1', hex: '#45475a' },
+      { role: 'outline', ctp: 'Surface 2', hex: '#585b70' },
+      { role: 'onSurface', ctp: 'Text', hex: '#cdd6f4' },
+      { role: 'onSurfaceVariant', ctp: 'Subtext 0', hex: '#a6adc8' },
+      { role: 'error · low battery', ctp: 'Red', hex: '#f38ba8' },
+      { role: 'success · charging', ctp: 'Green', hex: '#a6e3a1' },
+      { role: 'brightness', ctp: 'Yellow', hex: '#f9e2af' },
+      { role: 'tertiary', ctp: 'Peach', hex: '#fab387' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>
