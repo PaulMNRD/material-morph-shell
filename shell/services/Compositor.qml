@@ -15,6 +15,9 @@ Singleton {
     // Ids of the regular (numbered, non-special) workspaces that exist.
     readonly property var workspaceIds: isHyprland ? Hyprland.workspaces.values.map(w => w.id).filter(id => id > 0) : []
 
+    // Output name of the focused monitor. Without Hyprland: the first screen.
+    readonly property string focusedScreenName: (isHyprland ? Hyprland.focusedMonitor?.name : "") || (Quickshell.screens[0]?.name ?? "")
+
     // Id of the workspace shown on `screen`, or -1.
     function activeWorkspaceId(screen: ShellScreen): int {
         if (!isHyprland || !screen)

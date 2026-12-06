@@ -13,10 +13,21 @@ Singleton {
     property var providers: []
     property int activationCounter: 0
 
-    readonly property IslandProvider current: {
+    // true while the pointer is on an island.
+    property bool hovered: false
+
+    // Best provider overall.
+    readonly property IslandProvider current: pick(true)
+    // Best provider that is not transient: what islands show on monitors that
+    // don't get transient events (config island.transientsOnFocusedOnly).
+    readonly property IslandProvider currentPersistent: pick(false)
+
+    function pick(includeTransient: bool): IslandProvider {
         let best = null;
-        for (const p of providers) {
+        for (const p of root.providers) {
             if (!p.enabled || !p.active)
+                continue;
+            if (!includeTransient && p.kind === IslandProvider.Kind.Transient)
                 continue;
             if (!best || p.priority > best.priority || (p.priority === best.priority && p.activatedAt > best.activatedAt))
                 best = p;

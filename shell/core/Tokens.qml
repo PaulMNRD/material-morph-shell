@@ -64,6 +64,11 @@ Singleton {
             baseSize: 13
             weight: Font.Medium
         }
+        // OSD value, Charging and Low battery text: 14 / 600.
+        readonly property TypeStyle labelMedium: TypeStyle {
+            baseSize: 14
+            weight: Font.DemiBold
+        }
         // "Body · secondary lines".
         readonly property TypeStyle body: TypeStyle {
             baseSize: 14
@@ -81,6 +86,7 @@ Singleton {
         // Icons are drawn on a 24 × 24 grid, like the design's SVGs.
         readonly property int grid: 24
         readonly property int small: 16
+        readonly property int medium: 20
         readonly property real stroke: 2
         readonly property real strokeBold: 2.2
     }
@@ -102,6 +108,84 @@ Singleton {
         readonly property int minWorkspaces: 5
     }
 
+    // One morph phase ("Motion · the morph"). `duration` already applies
+    // config.animations (speed multiplier, or 0 when disabled).
+    component Motion: QtObject {
+        required property int baseDuration
+        // Cubic bezier control points, as Easing.BezierSpline wants them.
+        required property list<real> curve
+        readonly property int duration: root.scaled(baseDuration)
+    }
+
+    component MotionTokens: QtObject {
+        // Width, height, radius · emphasized.
+        readonly property Motion grow: Motion {
+            baseDuration: 450
+            curve: [0.2, 0, 0, 1, 1, 1]
+        }
+        // Back to a smaller form · emphasized accelerate.
+        readonly property Motion shrink: Motion {
+            baseDuration: 350
+            curve: [0.3, 0, 0.8, 0.15, 1, 1]
+        }
+        // Content swap: the old form fades out over 100 ms; the new one fades
+        // and scales in from 0.92 over 200 ms, starting 150 ms in.
+        readonly property Motion swapOut: Motion {
+            baseDuration: 100
+            curve: [0.05, 0.7, 0.1, 1, 1, 1]
+        }
+        readonly property Motion swapIn: Motion {
+            baseDuration: 200
+            curve: [0.05, 0.7, 0.1, 1, 1, 1]
+        }
+        readonly property int swapInDelay: root.scaled(150)
+        readonly property real swapInScale: 0.92
+    }
+
+    // Volume / Brightness OSD (Island states).
+    component OsdTokens: QtObject {
+        readonly property int width: 320
+        readonly property int height: 48
+        readonly property int paddingX: 16
+        readonly property int spacing: 12
+        readonly property int valueWidth: 26
+    }
+
+    // The split slider: filled bar · handle · track (Dashboard and OSD).
+    component SliderStyle: QtObject {
+        required property int barHeight
+        required property int handleHeight
+        required property int handleWidth
+        required property int gap
+        // Radius of the bar's outer ends, and of the ends next to the handle.
+        required property int outerRadius
+        required property int innerRadius
+    }
+
+    component SliderTokens: QtObject {
+        readonly property SliderStyle osd: SliderStyle {
+            barHeight: 12
+            handleHeight: 28
+            handleWidth: 4
+            gap: 4
+            outerRadius: 6
+            innerRadius: 3
+        }
+        readonly property SliderStyle dashboard: SliderStyle {
+            barHeight: 20
+            handleHeight: 44
+            handleWidth: 4
+            gap: 6
+            outerRadius: 10
+            innerRadius: 4
+        }
+    }
+
+    // `ms` scaled by config.animations.speed; 0 when animations are disabled.
+    function scaled(ms: int): int {
+        return Config.animations.enabled ? Math.round(ms * Config.animations.speed) : 0;
+    }
+
     readonly property string fontFamily: Config.font.family
     readonly property real fontScale: Config.font.scale
 
@@ -111,4 +195,7 @@ Singleton {
     readonly property TypeTokens type: TypeTokens {}
     readonly property IconTokens icon: IconTokens {}
     readonly property IdleTokens idle: IdleTokens {}
+    readonly property MotionTokens motion: MotionTokens {}
+    readonly property OsdTokens osd: OsdTokens {}
+    readonly property SliderTokens slider: SliderTokens {}
 }

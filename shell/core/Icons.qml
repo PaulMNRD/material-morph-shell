@@ -11,6 +11,9 @@ Singleton {
     readonly property string bellOff: "M13.7 21a2 2 0 0 1-3.4 0M18.6 13A17 17 0 0 1 18 8M6.3 6.3A6 6 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.3-5M2 2l20 20"
     readonly property string moon: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"
     readonly property string volume: "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"
+    // Not drawn in the design: volume with a cross, for the muted OSD
+    // (see docs/decisions.md).
+    readonly property string volumeMuted: "M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"
     readonly property string sun: "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
     readonly property string sliders: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"
     readonly property string lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"
