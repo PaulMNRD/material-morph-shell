@@ -5,7 +5,7 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Nix flake](https://img.shields.io/badge/nix-flake-5277C3.svg?logo=nixos&logoColor=white)](flake.nix)
-[![CI](https://github.com/<owner>/material-morph-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/material-morph-shell/actions/workflows/ci.yml)
+[![CI](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml)
 
 > **Status: early development (M0).** The island shows its Idle shape on every
 > monitor. States, theming and configuration are coming; see the milestones in
@@ -31,7 +31,7 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 Try it without installing:
 
 ```sh
-nix run github:<owner>/material-morph-shell
+nix run github:PaulMNRD/material-morph-shell
 ```
 
 Home Manager module: coming in M6.
@@ -45,6 +45,8 @@ Home Manager module: coming in M6.
 From a checkout:
 
 ```sh
+git clone https://github.com/PaulMNRD/material-morph-shell.git
+cd material-morph-shell
 nix run .
 ```
 

@@ -176,7 +176,7 @@ Keep the file small. Users configure **behaviour and preferences**, not the desi
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/<owner>/material-morph-shell/main/schema/config.schema.json",
+  "$schema": "https://raw.githubusercontent.com/PaulMNRD/material-morph-shell/main/schema/config.schema.json",
   "theme": "catppuccin-mocha",
   "island": { "monitors": "all", "shadow": true },
   "animations": { "enabled": true, "speed": 1.0 },
@@ -244,7 +244,7 @@ Mapping guideline: map every other palette **the same way the design maps Catppu
 ### 10.1 Flake outputs (systems: `x86_64-linux`, `aarch64-linux`)
 - `inputs`: `nixpkgs` (unstable), `quickshell` (`git+https://git.outfoxxed.me/quickshell/quickshell`, `inputs.nixpkgs.follows = "nixpkgs"`).
 - `packages.<system>.default` / `material-morph-shell`: copies `shell/`, `themes/`, `schema/` into `$out/share/material-morph-shell` and installs a wrapper `$out/bin/material-morph-shell` (via `makeWrapper`) that runs `quickshell -p $out/share/material-morph-shell` with all runtime deps on `PATH` (`brightnessctl`, `networkmanager`, `cliphist`, `wl-clipboard`, night-light tool…) and the design's fonts available (via `fontconfig` / `FONTCONFIG_FILE`).
-- `apps.<system>.default` → `nix run github:<owner>/material-morph-shell` works out of the box.
+- `apps.<system>.default` → `nix run github:PaulMNRD/material-morph-shell` works out of the box.
 - `homeManagerModules.default`:
   - `programs.material-morph-shell.enable`
   - `programs.material-morph-shell.package`
