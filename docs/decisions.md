@@ -129,3 +129,91 @@ design was extrapolated. One entry each: context, decision, why.
   workspaces make it grow.
 - **Why:** the island stays tight around what it shows, which is what a
   dynamic island is for, and the artboard case is unchanged.
+
+## 2026-12-06 · When the island uses "grow" or "shrink"
+
+- **Context:** the design defines Grow (450 ms, emphasized) and Shrink
+  ("back to Idle", 350 ms, emphasized accelerate), but forms change size in
+  other cases too (Volume OSD is narrower but taller than Idle; Idle changes
+  width with its workspaces).
+- **Decision:** a morph that reduces the island's area uses Shrink; any
+  other uses Grow. A morph that starts while another runs continues from the
+  current size.
+- **Why:** covers "back to Idle" and every other case with one rule, and
+  never jumps.
+
+## 2026-12-06 · Content swap: both halves use the content-swap curve
+
+- **Context:** the design gives one curve (0.05, 0.7, 0.1, 1) for the
+  content swap, which has a 100 ms fade-out and a 200 ms fade + scale-in.
+- **Decision:** both halves use it. The new form starts at 150 ms, so the two
+  never overlap visibly.
+- **Why:** one curve, as drawn.
+
+## 2026-12-06 · Wall-clock animation driver
+
+- **Context:** measured on a 180 Hz monitor, Qt's default animation driver
+  played the 450 ms morph in about 410 ms (it advances by an estimated vsync
+  interval). The curve was right; time ran ~10 % fast.
+- **Decision:** `shell.qml` sets `QSG_USE_SIMPLE_ANIMATION_DRIVER=1` through
+  `//@ pragma DefaultEnv` (overridable from the environment). Measured after:
+  452 ms and 352 ms.
+- **Why:** the design's timings are part of the design.
+
+## 2026-12-06 · The island surface spans the screen width
+
+- **Context:** resizing a layer surface on every animation frame is slow and
+  can jitter the island's position by half a pixel.
+- **Decision:** the surface is anchored left, right and top; the island is
+  centred inside it. Its height is raised before a grow and lowered only once
+  a shrink ends, so it never changes during a morph. The input mask still
+  covers the island only.
+- **Why:** smooth morphs, clicks still pass through everywhere else.
+
+## 2026-12-06 · One OSD provider for volume and brightness
+
+- **Context:** the design draws Volume OSD and Brightness OSD as two states
+  of identical size.
+- **Decision:** one transient provider, `osd`, with a `mode`. Switching from
+  volume to brightness updates the content in place.
+- **Why:** no swap animation between two forms of the same size; one
+  priority and timeout in config (`modules.osd`).
+
+## 2026-12-06 · Brightness changes are detected through udev
+
+- **Context:** brightness keys usually run `brightnessctl` from the
+  compositor, outside the shell; sysfs brightness files don't notify file
+  watchers.
+- **Decision:** the Brightness service listens to
+  `udevadm monitor --subsystem-match=backlight` and re-reads the level with
+  `brightnessctl` on each change. `udevadm` is optional: without it only
+  changes made by scrolling on the OSD show (one warning).
+- **Why:** works with users' existing key bindings, no polling, and no new
+  hard dependency (udevadm ships with systemd).
+
+## 2026-12-06 · Scrolling on the OSD changes the level
+
+- **Context:** AGENTS.md §7.1 gives "scrolling volume keeps the OSD open" as
+  an example; the design doesn't draw scrolling on the OSD.
+- **Decision:** one wheel notch on the OSD changes the shown level by 5 %;
+  each change restarts the 1.5 s hold. Providers get wheel events through
+  `IslandProvider.scrolled(steps)`.
+- **Why:** smallest reading of §7.1; 5 % matches common volume key steps.
+
+## 2026-12-06 · Muted volume OSD
+
+- **Context:** the design has no muted state.
+- **Decision:** when muted, the icon is the volume icon with a cross (same
+  stroke style) and the bar uses `onSurfaceVariant` instead of `primary`; the
+  value still shows the level. Raising the volume by scrolling unmutes.
+- **Why:** muting must be visible; this changes as little of the drawn OSD
+  as possible.
+
+## 2026-12-06 · Transient timers pause while hovered
+
+- **Context:** the Notification artboard says "Collapses after 5 s unless
+  hovered".
+- **Decision:** every transient provider's countdown pauses while the
+  pointer is on the island showing it, and restarts in full when the pointer
+  leaves.
+- **Why:** same rule for all transients, needed for notifications anyway.

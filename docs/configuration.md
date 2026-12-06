@@ -61,5 +61,12 @@ the shell reads its defaults from it.
 The `idle` module has no `enabled` or `priority`: it is the fallback and is
 always there.
 
-> Only `theme`, `font.*` and `modules.idle.clockFormat` have a visible effect
-> so far; the other keys are read by modules that land in later milestones.
+> Not used yet: `island.shadow` and the `media`, `notifications`, `battery`,
+> `launcher` and `dashboard` modules; they are read by modules that land in
+> later milestones.
+
+## Environment
+
+| Variable | Default | Description |
+|---|---|---|
+| `QSG_USE_SIMPLE_ANIMATION_DRIVER` | `1` | Set by the shell so animations last exactly as designed on high-refresh monitors. Export `0` to use Qt's vsync-based driver. |

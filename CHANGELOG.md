@@ -24,3 +24,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Island state machine (`IslandState`, `IslandProvider`, `IslandForm`) with the
   Idle provider; `docs/architecture.md`.
 - Check validating the schemas, built-in themes and example config.
+- Morphing island: size and radius animate with the design's Grow / Shrink
+  motion, content swaps with fade + scale; motion tokens honour
+  `animations.enabled` and `animations.speed`.
+- Transient providers with hold timers that restart on repeated events and
+  pause while hovered; expanded forms on hover (`island.expandOnHoverDelayMs`).
+- Volume OSD (PipeWire, muted state) and Brightness OSD (`brightnessctl`,
+  changes detected through `udevadm monitor`); scroll on the OSD to adjust.
+- `island.monitors` and `island.transientsOnFocusedOnly` are applied.

@@ -7,16 +7,22 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 [![Nix flake](https://img.shields.io/badge/nix-flake-5277C3.svg?logo=nixos&logoColor=white)](flake.nix)
 [![CI](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml)
 
-> **Status: early development (M1).** The Idle island (workspaces, clock, Wi-Fi,
-> battery) runs on every monitor, with live-reloading configuration and themes.
-> Morphing and the other states are coming; see the milestones in
-> [`AGENTS.md`](AGENTS.md).
+> **Status: early development (M2).** The island morphs between Idle and the
+> volume / brightness OSD with the design's motion; configuration and themes
+> reload live. Media, notifications, the dashboard and the launcher are
+> coming; see the milestones in [`AGENTS.md`](AGENTS.md).
 
 <!-- Demo GIF and theme screenshots: added in M6. -->
 
 ## Features
 
-<!-- Filled in as milestones land. -->
+- One island per monitor that morphs between states: size, radius and
+  content animate with Material 3 motion.
+- Idle: workspaces (Hyprland), clock, Wi-Fi and battery.
+- Volume OSD (PipeWire) and brightness OSD (`brightnessctl`); scroll on the
+  OSD to adjust.
+- Live-reloading JSON configuration and themes; clicks outside the island
+  pass through.
 
 ## Requirements
 

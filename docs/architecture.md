@@ -56,6 +56,24 @@ stateDiagram-v2
 
 Default priorities: Notification (40) › OSD (30) › Media (20) › Idle (0).
 
+## The morph
+
+`island/Island.qml` holds two `FormSlot`s. When the provider (or its form)
+changes, the current slot fades out (100 ms) and the other loads the new
+form, then fades and scales in from 0.92 (200 ms, starting 150 ms in). At
+the same time the island animates its width, height and radius to the new
+form's `implicitWidth`, `implicitHeight` and `islandRadius`: `Tokens.motion
+.shrink` (350 ms) when the area decreases, `grow` (450 ms) otherwise. A new
+change during a morph retargets it from the current size.
+
+The layer surface spans the screen width and is only resized before a grow or
+after a shrink; the input mask follows the island.
+
+Transient providers call `trigger()` on each event: it takes the island, or
+restarts the countdown (`timeout`) if already holding it. The countdown pauses
+while the pointer is on the island. Wheel events go to the current provider's
+`scrolled(steps)` signal.
+
 ## Provider API
 
 A provider is an `IslandProvider` (`core/IslandProvider.qml`), instantiated
@@ -69,11 +87,18 @@ once in `shell.qml`. It registers itself with `IslandState`.
 | `priority` | int | Higher wins. Defaults come from the design, overridable in config. |
 | `kind` | `IslandProvider.Kind` | `Persistent`, `Transient` (released after `timeout`) or `User` (opened and closed explicitly). |
 | `timeout` | int (ms) | Transient providers only. |
-| `compactComponent` / `expandedComponent` | Component | Views; each root is an `IslandForm`. |
+| `compactComponent` / `expandedComponent` | Component | Views; each root is an `IslandForm`. The expanded form shows after hovering `island.expandOnHoverDelayMs`, until the pointer leaves. |
+| `trigger()` | function | Transient: take the island or restart the countdown. |
+| `scrolled(steps)` | signal | Wheel over the island while this provider shows. |
 
 An `IslandForm` sets its `implicitWidth` / `implicitHeight` (the island takes
-that size) and may set `islandRadius` (defaults to the full shape, half the
-height). The island sets its `screen`.
+that size), and may set `islandRadius` (defaults to the full shape, half the
+height) and `outlined` (the 1 px ring, default on). The island sets its
+`screen`.
+
+With `island.monitors = "all"` and `island.transientsOnFocusedOnly`,
+islands on other monitors show `IslandState.currentPersistent` instead of
+`current`.
 
 ### Adding a module
 
