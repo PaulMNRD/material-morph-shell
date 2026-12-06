@@ -165,6 +165,19 @@
             }
           }
         },
+        "recording": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "stopCommand": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "default": ["pkill", "-INT", "wf-recorder|wl-screenrec|gpu-screen-rec"],
+              "description": "Command run when the recording bubble is clicked. The default stops wf-recorder, wl-screenrec and gpu-screen-recorder; [] makes the bubble do nothing."
+            }
+          }
+        },
         "launcher": {
           "type": "object",
           "additionalProperties": false,
