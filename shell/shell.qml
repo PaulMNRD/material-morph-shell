@@ -7,8 +7,12 @@ import Quickshell
 import qs.core
 import qs.services
 import qs.island
-import qs.modules.idle as Idle
-import qs.modules.osd as Osd
+import qs.modules.idle as IdleModule
+import qs.modules.osd as OsdModule
+import qs.modules.media as MediaModule
+import qs.modules.notifications as NotificationsModule
+import qs.modules.battery as BatteryModule
+import qs.modules.recording as RecordingModule
 
 ShellRoot {
     id: root
@@ -24,8 +28,14 @@ ShellRoot {
     }
 
     // Providers, one instance each; they register with IslandState.
-    Idle.Provider {}
-    Osd.Provider {}
+    IdleModule.Provider {}
+    OsdModule.Provider {}
+    MediaModule.Provider {}
+    NotificationsModule.Provider {}
+    BatteryModule.ChargingProvider {}
+    BatteryModule.LowBatteryProvider {}
+    // Split bubble.
+    RecordingModule.Provider {}
 
     Variants {
         model: Array.prototype.filter.call(Quickshell.screens, screen => root.showsOn(screen))
