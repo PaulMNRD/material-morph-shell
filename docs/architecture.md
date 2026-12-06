@@ -102,6 +102,20 @@ With `island.monitors = "all"` and `island.transientsOnFocusedOnly`,
 islands on other monitors show `IslandState.currentPersistent` instead of
 `current`.
 
+### Split providers
+
+A `SplitProvider` (`core/SplitProvider.qml`) offers a live activity for the
+bubble beside the island: `providerId`, `enabled`, `active`, `component` (the
+bubble content) and a `clicked` signal. `IslandState.split` is the first
+enabled, active one; at most one bubble shows.
+
+### Forms that change the island
+
+Besides its size and radius, a form can set `islandColor` (Low battery turns
+the island `error`), `outlined` (the 1 px ring) and `wantsKeyboard` (the island
+takes keyboard focus while true, e.g. a notification reply). A transient
+provider can set `pinned` to hold the island until handled.
+
 ### Adding a module
 
 1. `modules/<name>/Provider.qml`: an `IslandProvider` with its logic.

@@ -7,10 +7,10 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 [![Nix flake](https://img.shields.io/badge/nix-flake-5277C3.svg?logo=nixos&logoColor=white)](flake.nix)
 [![CI](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml)
 
-> **Status: early development (M2).** The island morphs between Idle and the
-> volume / brightness OSD with the design's motion; configuration and themes
-> reload live. Media, notifications, the dashboard and the launcher are
-> coming; see the milestones in [`AGENTS.md`](AGENTS.md).
+> **Status: early development (M3).** Every island state of the design works:
+> Idle, media, notifications, OSD, charging, low battery and the recording
+> bubble. The dashboard and the launcher are coming; see the milestones in
+> [`AGENTS.md`](AGENTS.md).
 
 <!-- Demo GIF and theme screenshots: added in M6. -->
 
@@ -21,6 +21,11 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 - Idle: workspaces (Hyprland), clock, Wi-Fi and battery.
 - Volume OSD (PipeWire) and brightness OSD (`brightnessctl`); scroll on the
   OSD to adjust.
+- Media (MPRIS): title, artist and live level bars; hover for art, controls
+  and a wavy progress bar; scroll to seek.
+- Notification daemon: actions, inline reply, Do not disturb.
+- Charging and low-battery states (UPower), with a power-saver shortcut.
+- Screen recording bubble beside the island (Hyprland); click to stop.
 - Live-reloading JSON configuration and themes; clicks outside the island
   pass through.
 
@@ -86,7 +91,18 @@ Your own themes go in `~/.config/material-morph-shell/themes/`. See
 
 ## Troubleshooting
 
-Coming in M6.
+**No notifications in the island.** Another notification daemon owns
+`org.freedesktop.Notifications`; the log says which:
+
+```
+WARN qml: [notifications] dunst (pid 1234) is the notification daemon; stop it to get notifications in the island.
+```
+
+Stop and disable it (`systemctl --user disable --now dunst`, or remove
+`exec-once = mako` / `swaync` from your Hyprland config). The island picks
+notifications up within 10 s, no restart needed.
+
+More in M6.
 
 ## Contributing
 

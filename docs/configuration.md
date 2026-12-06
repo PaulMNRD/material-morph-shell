@@ -55,6 +55,8 @@ the shell reads its defaults from it.
 | `modules.battery.lowPriority` | integer, 1–1000 | `35` | Priority of the Low battery state. |
 | `modules.battery.chargingPriority` | integer, 1–1000 | `25` | Priority of the Charging state. |
 | `modules.battery.chargingTimeoutMs` | integer, 500–60000 | `3000` | How long the Charging state shows after plugging in. |
+| `modules.recording.enabled` | boolean | `true` | Split bubble while the screen is captured (Hyprland). |
+| `modules.recording.stopCommand` | string[] | `["pkill", "-INT", "wf-recorder\|wl-screenrec\|gpu-screen-rec"]` | Run when the bubble is clicked; `[]` does nothing. |
 | `modules.launcher.enabled` | boolean | `true` | |
 | `modules.launcher.modes` | string[] of `apps`, `windows`, `clipboard`, `emoji`, `run` | all five | Launcher modes, in tab order. |
 | `modules.dashboard.enabled` | boolean | `true` | |
@@ -63,9 +65,8 @@ the shell reads its defaults from it.
 The `idle` module has no `enabled` or `priority`: it is the fallback and is
 always there.
 
-> Not used yet: `island.shadow` and the `media`, `notifications`, `battery`,
-> `launcher` and `dashboard` modules; they are read by modules that land in
-> later milestones.
+> Not used yet: `island.shadow` and the `launcher` and `dashboard` modules;
+> they are read by the views that land in M4.
 
 ## Environment
 

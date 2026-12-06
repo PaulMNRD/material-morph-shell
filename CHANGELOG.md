@@ -32,5 +32,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Volume OSD (PipeWire, muted state) and Brightness OSD (`brightnessctl`,
   changes detected through `udevadm monitor`); scroll on the OSD to adjust.
 - `island.monitors` and `island.transientsOnFocusedOnly` are applied.
+- Media state: compact (art, title · artist, live level bars) and hover
+  (art, controls, wavy progress, seek by scrolling).
+- Notification daemon: newest notification with its actions, inline reply,
+  critical notifications held, Do not disturb, conflict detection with other
+  daemons.
+- Charging and Low battery states, with power-saver button.
+- Split bubble for screen recording (Hyprland screencast events), click to
+  stop; `modules.recording.enabled` and `modules.recording.stopCommand`.
 - Config keys `modules.battery.lowPriority` (35) and
   `modules.battery.chargingPriority` (25).

@@ -229,3 +229,100 @@ design was extrapolated. One entry each: context, decision, why.
   and is not ranked.
 - **Why:** the order comes from the maintainer; the numbers leave room
   between states for users who reorder them.
+
+## 2026-12-06 · Media level bars use the default output's peak level
+
+- **Context:** "Bars follow the audio level" (Media · compact). Quickshell's
+  PipeWire module has a peak monitor, but MPRIS gives no link from a player to
+  its audio stream.
+- **Decision:** the bars follow the peak of the default output (all audio),
+  `level = min(1, √peak × 1.2)`, each bar scaled by its resting height in the
+  artboard (10 / 18 / 7 / 14 of 18), eased over 80 ms. The monitor runs only
+  while the compact form is visible and playing.
+- **Why:** no extra dependency such as cava; while music plays, the output is
+  almost always the music.
+
+## 2026-12-06 · Media · hover keeps the artboard's 176 px height
+
+- **Context:** the artboard is 440 × 176, but its content (64 px header and
+  progress row, with 18 px padding) fills about 128 px, leaving an empty band
+  at the bottom.
+- **Decision:** kept at 176 px, content at the top, as drawn. Flagged to the
+  maintainer.
+- **Why:** design first; changing it is a design change.
+
+## 2026-12-06 · Media details
+
+- **Decision:** the island follows a playing player first, then
+  `preferredPlayers` order (matched against identity, desktop entry and bus
+  name), then the first player. Media stays on the island while hovered after
+  pausing, so its controls don't vanish under the pointer. One wheel notch
+  seeks 5 s. Disabled controls (no next / previous) show at the Material 3
+  disabled opacity, 38 %. Art that hasn't loaded shows the design's
+  placeholder.
+- **Why:** smallest behaviour that keeps every drawn control usable.
+
+## 2026-12-06 · Notifications: what the design doesn't draw
+
+- **Context:** the artboard shows one notification with two buttons.
+- **Decision:**
+  - The newest notification replaces the one showing (the older one
+    expires). Critical notifications stay until handled; with Do not
+    disturb on, only critical ones show.
+  - The circle shows the notification's image (e.g. an avatar) when it has
+    one, otherwise the drawn message glyph. "· now" is always "now": a
+    notification shows for 5 s.
+  - Buttons are the app's actions (at most 3), then "Reply" when the app
+    supports inline replies; the last button uses the primary style. Without
+    buttons the island is 88 px tall (132 − 32 − 12).
+  - Clicking the text runs the default action and closes.
+  - "Reply" turns the button row into a text field with a "Send" button in
+    the same pill style; the island takes the keyboard until Enter, Send or
+    Escape.
+- **Why:** the drawn state is the common case; the rest uses only drawn
+  elements.
+
+## 2026-12-06 · Notification daemon conflicts are detected
+
+- **Context:** only one program can own `org.freedesktop.Notifications`;
+  Quickshell logs the failure but doesn't expose it.
+- **Decision:** a second after starting, the shell asks D-Bus (`busctl`) who
+  owns the name. If it's another program, the notification module disables
+  itself and logs one warning naming it; it checks again every 10 s, so
+  stopping mako / dunst / swaync hands notifications to the island without a
+  restart.
+- **Why:** §3.3 (degrade gracefully, one warning).
+
+## 2026-12-06 · Battery states
+
+- **Decision:** Charging shows when a charger is plugged in (not at
+  startup). Low battery is dismissed by clicking its text; the dismissal lasts
+  until the battery charges or rises above the threshold. "Power saver" sets
+  the power-saver profile through power-profiles-daemon and is hidden when no
+  such daemon exists or the profile is already active. The remaining time is
+  "about N min left" or "about H h M min left", omitted when UPower doesn't
+  know it.
+- **Why:** "Stays tinted until charging or dismissed" (Low battery artboard);
+  the button only shows when it can work.
+
+## 2026-12-06 · Screen recording detection and the split bubble
+
+- **Context:** "A second bubble splits off for live activities. Click to
+  stop." Nothing says how recording is detected or stopped. AGENTS.md §7.2
+  calls the bubble "a separate small surface".
+- **Decision:**
+  - Detection: Hyprland's `screencastv2` events (any screencopy or portal
+    capture). Screenshots fire the same events briefly, so a capture counts
+    after 1 s; the timer starts from the capture's start. Hyprland only.
+  - Stop: clicking runs `modules.recording.stopCommand`, by default
+    `pkill -INT` on wf-recorder, wl-screenrec and gpu-screen-recorder (SIGINT
+    lets them finish the file). Screen shares from other apps can't be
+    stopped this way; the click then does nothing.
+  - The bubble is drawn on the island's own layer surface (which already
+    spans the screen width), with its own input region, rather than a second
+    surface. It slides out from behind the island's right end with the Grow
+    motion, and the island and bubble stay centred as a pair, as in the
+    artboard.
+- **Why:** one surface keeps the bubble in step with the morphing island
+  with no cross-window synchronisation; visually it is the separate bubble
+  of the design.
