@@ -41,7 +41,7 @@ the shell reads its defaults from it.
 | `animations.speed` | number, > 0, ≤ 10 | `1` | Duration multiplier: `2` is twice as slow, `0.5` twice as fast. |
 | `modules.idle.clockFormat` | string | `"HH:mm"` | [Qt date/time format](https://doc.qt.io/qt-6/qml-qtqml-qt.html#formatDateTime-method), e.g. `"h:mm AP"`. |
 | `modules.media.enabled` | boolean | `true` | Show the media state while an MPRIS player plays. |
-| `modules.media.priority` | integer, 1–1000 | `20` | Higher priorities interrupt lower ones. |
+| `modules.media.priority` | integer, 1–1000 | `20` | Higher priorities interrupt lower ones. Defaults: Notification 40 › Low battery 35 › OSD 30 › Charging 25 › Media 20 › Idle 0. |
 | `modules.media.preferredPlayers` | string[] | `[]` | MPRIS player names to prefer, in order, e.g. `["spotify", "mpv"]`. |
 | `modules.notifications.enabled` | boolean | `true` | Show notifications in the island. |
 | `modules.notifications.priority` | integer, 1–1000 | `40` | |
@@ -52,6 +52,8 @@ the shell reads its defaults from it.
 | `modules.osd.timeoutMs` | integer, 200–10000 | `1500` | How long the OSD holds after the last change. |
 | `modules.battery.enabled` | boolean | `true` | Charging and low-battery states. |
 | `modules.battery.lowThreshold` | integer, 1–100 | `15` | Percentage at or below which the island turns red. |
+| `modules.battery.lowPriority` | integer, 1–1000 | `35` | Priority of the Low battery state. |
+| `modules.battery.chargingPriority` | integer, 1–1000 | `25` | Priority of the Charging state. |
 | `modules.battery.chargingTimeoutMs` | integer, 500–60000 | `3000` | How long the Charging state shows after plugging in. |
 | `modules.launcher.enabled` | boolean | `true` | |
 | `modules.launcher.modes` | string[] of `apps`, `windows`, `clipboard`, `emoji`, `run` | all five | Launcher modes, in tab order. |

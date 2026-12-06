@@ -54,7 +54,9 @@ stateDiagram-v2
     Notification --> Previous: timeout
 ```
 
-Default priorities: Notification (40) › OSD (30) › Media (20) › Idle (0).
+Default priorities: Notification (40) › Low battery (35) › OSD (30) ›
+Charging (25) › Media (20) › Idle (0). The split bubble (screen recording) sits
+beside the island and takes no part in this order.
 
 ## The morph
 

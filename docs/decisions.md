@@ -217,3 +217,15 @@ design was extrapolated. One entry each: context, decision, why.
   pointer is on the island showing it, and restarts in full when the pointer
   leaves.
 - **Why:** same rule for all transients, needed for notifications anyway.
+
+## 2026-12-06 · Priority order of every state
+
+- **Context:** the Island states artboard orders only Notification › OSD ›
+  Media › Idle; Charging, Low battery and the recording bubble were unranked.
+- **Decision (maintainer):** Notification › Low battery › OSD › Charging ›
+  Media › Idle, with defaults 40 › 35 › 30 › 25 › 20 › 0. The battery module
+  has two states, so it gets `lowPriority` and `chargingPriority` instead of
+  one `priority`. The split bubble is a separate surface beside the island
+  and is not ranked.
+- **Why:** the order comes from the maintainer; the numbers leave room
+  between states for users who reorder them.

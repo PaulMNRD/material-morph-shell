@@ -32,3 +32,5 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Volume OSD (PipeWire, muted state) and Brightness OSD (`brightnessctl`,
   changes detected through `udevadm monitor`); scroll on the OSD to adjust.
 - `island.monitors` and `island.transientsOnFocusedOnly` are applied.
+- Config keys `modules.battery.lowPriority` (35) and
+  `modules.battery.chargingPriority` (25).

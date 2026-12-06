@@ -142,6 +142,20 @@
               "default": 15,
               "description": "Percentage at or below which the island turns red."
             },
+            "lowPriority": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 35,
+              "description": "Priority of the Low battery state."
+            },
+            "chargingPriority": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 25,
+              "description": "Priority of the Charging state."
+            },
             "chargingTimeoutMs": {
               "type": "integer",
               "minimum": 500,
