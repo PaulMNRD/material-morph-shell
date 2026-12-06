@@ -10,5 +10,16 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Nix flake: package with a `material-morph-shell` wrapper (runtime tools on
   `PATH`, Roboto Flex and Roboto Mono via fontconfig), `nix run`, dev shell,
   formatter and checks (build, qmllint, qmlformat, nixfmt).
-- Static Idle island (340 × 40, 10 px from the top) on every monitor; clicks
-  outside the island pass through.
+- Idle state as drawn: workspace dots (Hyprland), clock, Wi-Fi icon (nmcli)
+  and battery percentage (UPower); each part hides itself when its service is
+  missing. Clicks outside the island pass through.
+- `config.json` with schema-driven defaults and validation, per-key fallback
+  with warnings, and live reload. `schema/config.schema.json`,
+  `examples/config.json`, `docs/configuration.md`.
+- Themes: `catppuccin-mocha` (reference, default) and `material-default`
+  (fallback); user themes in `~/.config/material-morph-shell/themes/`, theme by
+  id or path, missing roles filled from the fallback, live reload.
+  `schema/theme.schema.json`, `docs/theming.md`.
+- Island state machine (`IslandState`, `IslandProvider`, `IslandForm`) with the
+  Idle provider; `docs/architecture.md`.
+- Check validating the schemas, built-in themes and example config.

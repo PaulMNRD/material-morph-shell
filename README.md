@@ -7,8 +7,9 @@ screen that morphs between states. Built on [Quickshell](https://quickshell.org)
 [![Nix flake](https://img.shields.io/badge/nix-flake-5277C3.svg?logo=nixos&logoColor=white)](flake.nix)
 [![CI](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml/badge.svg)](https://github.com/PaulMNRD/material-morph-shell/actions/workflows/ci.yml)
 
-> **Status: early development (M0).** The island shows its Idle shape on every
-> monitor. States, theming and configuration are coming; see the milestones in
+> **Status: early development (M1).** The Idle island (workspaces, clock, Wi-Fi,
+> battery) runs on every monitor, with live-reloading configuration and themes.
+> Morphing and the other states are coming; see the milestones in
 > [`AGENTS.md`](AGENTS.md).
 
 <!-- Demo GIF and theme screenshots: added in M6. -->
@@ -58,11 +59,24 @@ exec-once = material-morph-shell
 
 ## Configuration
 
-Coming in M1.
+Optional. Create `~/.config/material-morph-shell/config.json`; changes apply as soon as you save:
+
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/PaulMNRD/material-morph-shell/main/schema/config.schema.json",
+  "theme": "catppuccin-mocha",
+  "modules": { "idle": { "clockFormat": "HH:mm" } }
+}
+```
+
+Every key, its type and default: [docs/configuration.md](docs/configuration.md).
+Full example: [examples/config.json](examples/config.json).
 
 ## Themes
 
-Coming in M5.
+Built in: `catppuccin-mocha` (default) and `material-default`; more in M5.
+Your own themes go in `~/.config/material-morph-shell/themes/`. See
+[docs/theming.md](docs/theming.md).
 
 ## Troubleshooting
 
