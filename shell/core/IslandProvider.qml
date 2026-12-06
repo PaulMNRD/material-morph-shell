@@ -26,6 +26,9 @@ QtObject {
     // trigger(), in ms. The countdown pauses while the pointer is on the
     // island showing this provider.
     property int timeout: 0
+    // Transient providers only: true holds the island until it turns false
+    // (critical notification, reply in progress).
+    property bool pinned: false
 
     // Views, each an IslandForm.
     property Component compactComponent: null
@@ -48,7 +51,7 @@ QtObject {
     }
 
     // Transient and counting down (not paused by hover).
-    readonly property bool holding: active && kind === IslandProvider.Kind.Transient && !(IslandState.hovered && IslandState.current === root)
+    readonly property bool holding: active && kind === IslandProvider.Kind.Transient && !pinned && !(IslandState.hovered && IslandState.current === root)
     onHoldingChanged: holding ? holdTimer.restart() : holdTimer.stop()
 
     onActiveChanged: {

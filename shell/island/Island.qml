@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.core
+import qs.components
 import qs.services
 
 // One island per screen: a layer-shell surface hanging from the top edge.
@@ -59,13 +60,33 @@ PanelWindow {
 
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "material-morph-shell"
-    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+    // Keyboard only while a form asks for it (notification reply).
+    WlrLayershell.keyboardFocus: (form?.wantsKeyboard ?? false) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     implicitHeight: Tokens.island.topMargin + Math.max(surfaceHeight, 1) + Tokens.island.outlineWidth
 
     mask: Region {
         item: island
         radius: island.radius
+
+        Region {
+            item: bubble.visible ? bubble : null
+            radius: bubble.radius
+        }
+    }
+
+    // Split bubble (screen recording): slides out from behind the island's
+    // right end; the island and bubble stay centred as a pair.
+    readonly property SplitProvider split: IslandState.split
+    property real splitProgress: split ? 1 : 0
+    readonly property real splitExtent: splitProgress * (Tokens.split.gap + bubble.width)
+
+    Behavior on splitProgress {
+        NumberAnimation {
+            duration: root.split ? Tokens.motion.grow.duration : Tokens.motion.shrink.duration
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: root.split ? Tokens.motion.grow.curve : Tokens.motion.shrink.curve
+        }
     }
 
     onProviderChanged: expanded = false
@@ -152,6 +173,43 @@ PanelWindow {
         onTriggered: root.expanded = true
     }
 
+    // The split bubble and its ring, behind the island.
+    Rectangle {
+        anchors.fill: bubble
+        anchors.margins: -Tokens.island.outlineWidth
+        radius: bubble.radius + Tokens.island.outlineWidth
+        visible: bubble.visible
+        color: Theme.m3surfaceContainerHigh
+    }
+
+    Rectangle {
+        id: bubble
+
+        // The content of the last split shown, kept while it slides back in.
+        property Component content: null
+
+        x: island.x + island.width - width + root.splitProgress * (Tokens.split.gap + width)
+        y: Tokens.island.topMargin
+        width: (bubbleLoader.item as Item)?.implicitWidth ?? Tokens.split.width
+        height: (bubbleLoader.item as Item)?.implicitHeight ?? Tokens.split.height
+        radius: Tokens.radius.full(height)
+        visible: root.splitProgress > 0
+        color: Theme.m3surface
+
+        Loader {
+            id: bubbleLoader
+
+            anchors.fill: parent
+            sourceComponent: root.split?.component ?? bubble.content
+            onLoaded: bubble.content = sourceComponent
+        }
+
+        StateLayer {
+            contentColor: Theme.m3onSurface
+            onClicked: root.split?.clicked()
+        }
+    }
+
     // Outer 1 px ring, drawn outside the island like the artboard's
     // `box-shadow: 0 0 0 1px`.
     Rectangle {
@@ -172,10 +230,18 @@ PanelWindow {
         id: island
 
         // Grows down and outward from its centre.
-        x: Math.round((root.width - width) / 2)
+        x: Math.round((root.width - width - root.splitExtent) / 2)
         y: Tokens.island.topMargin
-        color: Theme.m3surface
+        color: root.form?.islandColor ?? Theme.m3surface
         clip: true
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Tokens.motion.grow.duration
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Tokens.motion.grow.curve
+            }
+        }
 
         FormSlot {
             id: slotA

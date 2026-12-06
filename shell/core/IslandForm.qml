@@ -11,4 +11,9 @@ Item {
     // The 1 px surfaceContainerHigh ring of the artboards. Off for forms with
     // a coloured background (Low battery).
     property bool outlined: true
+    // Island background while this form is shown (Low battery: error).
+    property color islandColor: Theme.m3surface
+    // Set while the form needs the keyboard (notification reply); the island
+    // takes keyboard focus, and gives it back when this turns false.
+    property bool wantsKeyboard: false
 }

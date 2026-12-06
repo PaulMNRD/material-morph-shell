@@ -64,6 +64,26 @@ Singleton {
             baseSize: 13
             weight: Font.Medium
         }
+        // Media · hover title, calendar month: 17 / 600.
+        readonly property TypeStyle titleSmall: TypeStyle {
+            baseSize: 17
+            weight: Font.DemiBold
+        }
+        // Notification buttons: 13 / 600.
+        readonly property TypeStyle button: TypeStyle {
+            baseSize: 13
+            weight: Font.DemiBold
+        }
+        // "Power saver" button: 12 / 600.
+        readonly property TypeStyle buttonSmall: TypeStyle {
+            baseSize: 12
+            weight: Font.DemiBold
+        }
+        // Notification app line, media times: 12 / 400.
+        readonly property TypeStyle caption: TypeStyle {
+            baseSize: 12
+            weight: Font.Normal
+        }
         // OSD value, Charging and Low battery text: 14 / 600.
         readonly property TypeStyle labelMedium: TypeStyle {
             baseSize: 14
@@ -87,6 +107,10 @@ Singleton {
         readonly property int grid: 24
         readonly property int small: 16
         readonly property int medium: 20
+        // Media buttons, Charging and Low battery icons.
+        readonly property int compact: 18
+        readonly property real strokeThin: 1.5
+        readonly property real strokeHeavy: 3
         readonly property real stroke: 2
         readonly property real strokeBold: 2.2
     }
@@ -181,6 +205,118 @@ Singleton {
         }
     }
 
+    // MD3 state layers: content colour over the element at these opacities.
+    component StateTokens: QtObject {
+        readonly property real hover: 0.08
+        readonly property real pressed: 0.10
+        readonly property real focus: 0.10
+        // Disabled content opacity.
+        readonly property real disabled: 0.38
+        readonly property int duration: root.scaled(150)
+    }
+
+    // Album-art placeholder ("Media"): a tertiary square, a primary disc
+    // overflowing its top right and, from 40 px up, a surface disc. Sizes and
+    // offsets as fractions of the art size, measured on the 64 px artboard.
+    component ArtTokens: QtObject {
+        readonly property real discSize: 1.094
+        readonly property real discX: 0.3125
+        readonly property real discY: -0.344
+        readonly property real holeSize: 0.5
+        readonly property real holeX: 0.125
+        readonly property real holeY: 0.406
+        readonly property int holeMinSize: 40
+    }
+
+    component MediaTokens: QtObject {
+        // Media · compact, 380 × 40.
+        readonly property int compactWidth: 380
+        readonly property int compactHeight: 40
+        readonly property int compactPaddingLeft: 8
+        readonly property int compactPaddingRight: 14
+        readonly property int compactSpacing: 10
+        readonly property int compactArt: 26
+        // Level bars: resting heights 10 / 18 / 7 / 14 of 18.
+        readonly property int barWidth: 3
+        readonly property int barSpacing: 3
+        readonly property int barMaxHeight: 18
+        readonly property int barMinHeight: 3
+        readonly property list<real> barWeights: [0.556, 1, 0.389, 0.778]
+        readonly property int barRadius: 2
+        // Bars ease towards the level over this time.
+        readonly property int barSmoothing: root.scaled(80)
+        // level = min(1, sqrt(peak) × gain): quiet passages still move.
+        readonly property real levelGain: 1.2
+        // The artist part keeps at least this share of the text width.
+        readonly property real artistMinShare: 0.4
+        // Media · hover, 440 × 176.
+        readonly property int expandedWidth: 440
+        readonly property int expandedHeight: 176
+        readonly property int expandedPadding: 18
+        readonly property int expandedSpacing: 12
+        readonly property int headerSpacing: 14
+        readonly property int textSpacing: 2
+        readonly property int expandedArt: 64
+        readonly property int artRadius: 16
+        readonly property int controlSpacing: 2
+        readonly property int skipSize: 40
+        readonly property int playWidth: 52
+        readonly property int playHeight: 44
+        // Progress row: times · wavy bar.
+        readonly property int progressSpacing: 10
+        readonly property int progressHeight: 12
+        readonly property real progressStroke: 4
+        // The played part is a wave: 12 px per period, 2 px above and below.
+        readonly property real waveLength: 12
+        readonly property real waveAmplitude: 2
+        // Gap between the wave and the rest of the track.
+        readonly property real progressGap: 8
+    }
+
+    component NotificationTokens: QtObject {
+        // 440 × 132 with buttons; 88 without (132 − buttons − spacing).
+        readonly property int width: 440
+        readonly property int height: 132
+        readonly property int heightNoActions: 88
+        readonly property int paddingX: 18
+        readonly property int paddingY: 16
+        readonly property int spacing: 12
+        readonly property int iconSize: 40
+        readonly property int textSpacing: 2
+        readonly property int buttonHeight: 32
+        readonly property int buttonPaddingX: 16
+        readonly property int buttonSpacing: 8
+        readonly property int maxButtons: 3
+    }
+
+    component ChargingTokens: QtObject {
+        readonly property int width: 300
+        readonly property int height: 40
+        readonly property int paddingX: 16
+        readonly property int spacing: 10
+        readonly property int barWidth: 64
+        readonly property int barHeight: 10
+    }
+
+    component LowBatteryTokens: QtObject {
+        readonly property int width: 360
+        readonly property int height: 40
+        readonly property int paddingLeft: 16
+        readonly property int paddingRight: 6
+        readonly property int spacing: 10
+        readonly property int buttonHeight: 28
+        readonly property int buttonPaddingX: 12
+    }
+
+    // Split bubble (screen recording): 96 × 40, 8 px right of the island.
+    component SplitTokens: QtObject {
+        readonly property int width: 96
+        readonly property int height: 40
+        readonly property int gap: 8
+        readonly property int dotSize: 10
+        readonly property int spacing: 8
+    }
+
     // `ms` scaled by config.animations.speed; 0 when animations are disabled.
     function scaled(ms: int): int {
         return Config.animations.enabled ? Math.round(ms * Config.animations.speed) : 0;
@@ -198,4 +334,11 @@ Singleton {
     readonly property MotionTokens motion: MotionTokens {}
     readonly property OsdTokens osd: OsdTokens {}
     readonly property SliderTokens slider: SliderTokens {}
+    readonly property StateTokens state: StateTokens {}
+    readonly property ArtTokens art: ArtTokens {}
+    readonly property MediaTokens media: MediaTokens {}
+    readonly property NotificationTokens notification: NotificationTokens {}
+    readonly property ChargingTokens charging: ChargingTokens {}
+    readonly property LowBatteryTokens lowBattery: LowBatteryTokens {}
+    readonly property SplitTokens split: SplitTokens {}
 }

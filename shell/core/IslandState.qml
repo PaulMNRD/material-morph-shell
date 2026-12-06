@@ -35,6 +35,15 @@ Singleton {
         return best;
     }
 
+    // Split bubble (AGENTS.md §7.2): at most one, the first registered split
+    // provider that is enabled and active.
+    property var splitProviders: []
+    readonly property SplitProvider split: splitProviders.find(p => p.enabled && p.active) ?? null
+
+    function registerSplit(provider: SplitProvider): void {
+        root.splitProviders = root.splitProviders.concat([provider]);
+    }
+
     function register(provider: IslandProvider): void {
         if (root.providers.some(p => p.providerId === provider.providerId)) {
             console.warn(`[island] provider "${provider.providerId}" registered twice; ignoring the second`);

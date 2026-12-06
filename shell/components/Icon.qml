@@ -11,6 +11,8 @@ Item {
     property color color: Theme.m3onSurface
     property real size: Tokens.icon.small
     property real strokeWidth: Tokens.icon.stroke
+    // Filled icons (Charging bolt) set this to their colour.
+    property color fillColor: "transparent"
 
     implicitWidth: size
     implicitHeight: size
@@ -25,7 +27,7 @@ Item {
         ShapePath {
             strokeColor: root.color
             strokeWidth: root.strokeWidth
-            fillColor: "transparent"
+            fillColor: root.fillColor
             capStyle: ShapePath.RoundCap
             joinStyle: ShapePath.RoundJoin
 
