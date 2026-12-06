@@ -46,8 +46,8 @@ PanelWindow {
 
         x: Tokens.island.outlineWidth
         y: Tokens.island.topMargin
-        width: root.form?.implicitWidth ?? Tokens.size.idleWidth
-        height: root.form?.implicitHeight ?? Tokens.size.idleHeight
+        width: root.form?.implicitWidth ?? 0
+        height: root.form?.implicitHeight ?? 0
         radius: root.form?.islandRadius ?? Tokens.radius.full(height)
         color: Theme.m3surface
         clip: true

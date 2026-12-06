@@ -17,7 +17,6 @@ Singleton {
     }
 
     component SizeTokens: QtObject {
-        readonly property int idleWidth: 340
         readonly property int idleHeight: 40
     }
 
@@ -93,6 +92,12 @@ Singleton {
         readonly property int dotSpacing: 6
         // Gap between the Wi-Fi icon and the battery percentage.
         readonly property int statusSpacing: 8
+        // Gap between the three groups (workspaces, clock, status). The artboard
+        // spreads them with space-between over 340 px; with its content (5 dots,
+        // "17:03", Wi-Fi + "78%" in Roboto Flex) that gap is
+        // (340 - 2 × 16 - 80 - 38.5 - 50.5) / 2 = 69.5. A fixed gap lets the
+        // island shrink when a group is hidden.
+        readonly property real groupGap: 69.5
         // At least this many workspace dots are shown ("Workspace 2 of 5").
         readonly property int minWorkspaces: 5
     }

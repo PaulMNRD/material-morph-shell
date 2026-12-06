@@ -12,7 +12,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
   formatter and checks (build, qmllint, qmlformat, nixfmt).
 - Idle state as drawn: workspace dots (Hyprland), clock, Wi-Fi icon (nmcli)
   and battery percentage (UPower); each part hides itself when its service is
-  missing. Clicks outside the island pass through.
+  missing and the island shrinks to fit what is left. Clicks outside the
+  island pass through.
 - `config.json` with schema-driven defaults and validation, per-key fallback
   with warnings, and live reload. `schema/config.schema.json`,
   `examples/config.json`, `docs/configuration.md`.

@@ -116,3 +116,16 @@ design was extrapolated. One entry each: context, decision, why.
   applied; each island window is visible only from then on.
 - **Why:** no wrong colours on the first frame, at the cost of a few
   milliseconds before the island appears.
+
+## 2026-12-06 · Idle width follows its content
+
+- **Context:** the Idle artboard is 340 px wide with its three groups spread
+  by `space-between`. With a fixed width, a hidden group (no Wi-Fi, no
+  battery) left a large empty space (maintainer feedback).
+- **Decision:** the groups are laid out with a fixed gap,
+  `Tokens.idle.groupGap` = 69.5 px, derived from the artboard so that its
+  content (5 dots, "17:03", Wi-Fi + "78%" in Roboto Flex) still gives exactly
+  340 × 40. A hidden group takes no space and the island shrinks; more
+  workspaces make it grow.
+- **Why:** the island stays tight around what it shows, which is what a
+  dynamic island is for, and the artboard case is unchanged.
