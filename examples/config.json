@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/PaulMNRD/material-morph-shell/main/schema/config.schema.json",
+  "theme": "catppuccin-mocha",
+  "island": { "monitors": "all", "shadow": true },
+  "animations": { "enabled": true, "speed": 1.0 },
+  "modules": {
+    "idle": { "clockFormat": "HH:mm" },
+    "media": { "enabled": true, "preferredPlayers": ["spotify", "mpv"] },
+    "notifications": { "enabled": true, "doNotDisturb": false },
+    "osd": { "enabled": true },
+    "battery": { "enabled": true },
+    "launcher": { "modes": ["apps", "windows", "clipboard", "emoji", "run"] },
+    "dashboard": { "tiles": ["wifi", "bluetooth", "dnd", "nightlight"] }
+  }
+}

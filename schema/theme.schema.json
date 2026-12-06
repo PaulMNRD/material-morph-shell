@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/PaulMNRD/material-morph-shell/main/schema/theme.schema.json",
+  "title": "Material Morph Shell theme",
+  "description": "A colour theme. Role names follow Material 3, plus the few roles the design adds.",
+  "type": "object",
+  "required": ["name", "id", "variant", "colors"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "description": "Display name." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Identifier used by `theme` in config.json. Should match the file name."
+    },
+    "variant": { "enum": ["dark", "light"] },
+    "author": { "type": "string" },
+    "source": { "type": "string", "description": "URL of the original palette." },
+    "extends": {
+      "type": "string",
+      "description": "Id of a theme to inherit missing colour roles from."
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "$ref": "#/$defs/color", "description": "The single accent." },
+        "onPrimary": { "$ref": "#/$defs/color", "description": "Text and icons on primary." },
+        "primaryContainer": { "$ref": "#/$defs/color", "description": "Selected list row, notification icon background." },
+        "secondary": { "$ref": "#/$defs/color" },
+        "tertiary": { "$ref": "#/$defs/color" },
+        "surface": { "$ref": "#/$defs/color", "description": "The island itself." },
+        "surfaceContainerLow": { "$ref": "#/$defs/color" },
+        "surfaceContainer": { "$ref": "#/$defs/color", "description": "Cards inside the island." },
+        "surfaceContainerHigh": { "$ref": "#/$defs/color", "description": "Off tiles, buttons, island ring." },
+        "surfaceContainerHighest": { "$ref": "#/$defs/color", "description": "Slider tracks, empty workspaces." },
+        "outline": { "$ref": "#/$defs/color", "description": "Chip borders." },
+        "onSurface": { "$ref": "#/$defs/color", "description": "Main text." },
+        "onSurfaceVariant": { "$ref": "#/$defs/color", "description": "Secondary text." },
+        "supportingText": { "$ref": "#/$defs/color", "description": "Notification body, selected-row subtitle. Between onSurface and onSurfaceVariant." },
+        "workspaceOccupied": { "$ref": "#/$defs/color", "description": "Workspaces with windows that are not focused." },
+        "error": { "$ref": "#/$defs/color", "description": "Low battery, power button, recording dot." },
+        "onError": { "$ref": "#/$defs/color", "description": "Text and icons on error." },
+        "success": { "$ref": "#/$defs/color", "description": "Charging." },
+        "brightness": { "$ref": "#/$defs/color", "description": "Brightness OSD accent." }
+      }
+    }
+  },
+  "if": { "not": { "required": ["extends"] } },
+  "then": {
+    "properties": {
+      "colors": {
+        "required": [
+          "primary", "onPrimary", "primaryContainer", "secondary", "tertiary",
+          "surface", "surfaceContainerLow", "surfaceContainer", "surfaceContainerHigh",
+          "surfaceContainerHighest", "outline", "onSurface", "onSurfaceVariant",
+          "supportingText", "workspaceOccupied", "error", "onError", "success", "brightness"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "description": "#RRGGBB or #AARRGGBB."
+    }
+  }
+}

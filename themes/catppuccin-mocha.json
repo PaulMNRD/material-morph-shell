@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "name": "Catppuccin Mocha",
+  "id": "catppuccin-mocha",
+  "variant": "dark",
+  "author": "Catppuccin",
+  "source": "https://catppuccin.com/palette",
+  "colors": {
+    "primary": "#cba6f7",
+    "onPrimary": "#11111b",
+    "primaryContainer": "#403956",
+    "secondary": "#b4befe",
+    "tertiary": "#fab387",
+    "surface": "#11111b",
+    "surfaceContainerLow": "#181825",
+    "surfaceContainer": "#1e1e2e",
+    "surfaceContainerHigh": "#313244",
+    "surfaceContainerHighest": "#45475a",
+    "outline": "#585b70",
+    "onSurface": "#cdd6f4",
+    "onSurfaceVariant": "#a6adc8",
+    "supportingText": "#bac2de",
+    "workspaceOccupied": "#7f849c",
+    "error": "#f38ba8",
+    "onError": "#11111b",
+    "success": "#a6e3a1",
+    "brightness": "#f9e2af"
+  }
+}

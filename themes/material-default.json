@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "name": "Material Default",
+  "id": "material-default",
+  "variant": "dark",
+  "author": "Google (Material Design 3 baseline)",
+  "source": "https://m3.material.io/styles/color/static/baseline",
+  "colors": {
+    "primary": "#d0bcff",
+    "onPrimary": "#381e72",
+    "primaryContainer": "#4f378b",
+    "secondary": "#ccc2dc",
+    "tertiary": "#efb8c8",
+    "surface": "#0f0d13",
+    "surfaceContainerLow": "#1d1b20",
+    "surfaceContainer": "#211f26",
+    "surfaceContainerHigh": "#2b2930",
+    "surfaceContainerHighest": "#36343b",
+    "outline": "#938f99",
+    "onSurface": "#e6e0e9",
+    "onSurfaceVariant": "#cac4d0",
+    "supportingText": "#d8d2dd",
+    "workspaceOccupied": "#938f99",
+    "error": "#f2b8b5",
+    "onError": "#601410",
+    "success": "#b5d3a0",
+    "brightness": "#e9c46a"
+  }
+}

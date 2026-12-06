@@ -14,8 +14,12 @@ let
       ../scripts
       ../flake.nix
       ../nix
+      ../themes
+      ../schema
+      ../examples
     ];
   };
+  python = pkgs.python3.withPackages (ps: [ ps.jsonschema ]);
 in
 {
   build = package;
@@ -36,6 +40,11 @@ in
       fi
     done
     [ $status -eq 0 ] && touch $out
+  '';
+
+  schemas = runCommand "material-morph-shell-schemas" { nativeBuildInputs = [ python ]; } ''
+    python3 ${src}/scripts/validate-schemas.py ${src}
+    touch $out
   '';
 
   nixfmt = runCommand "material-morph-shell-nixfmt" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''

@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/PaulMNRD/material-morph-shell/main/schema/config.schema.json",
+  "title": "Material Morph Shell configuration",
+  "description": "~/.config/material-morph-shell/config.json. Every key is optional; defaults reproduce the design. The shell reads its defaults from this file, so keep to the keywords core/Config.qml understands: type, properties, items, enum, oneOf, minimum, maximum, exclusiveMinimum, minLength, default.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "theme": {
+      "type": "string",
+      "minLength": 1,
+      "default": "catppuccin-mocha",
+      "description": "Theme id (built-in or from ~/.config/material-morph-shell/themes/), or a path to a theme JSON file."
+    },
+    "island": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "monitors": {
+          "oneOf": [
+            { "type": "string", "enum": ["all", "focused"] },
+            { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          ],
+          "default": "all",
+          "description": "\"all\", \"focused\", or a list of output names such as [\"DP-1\"]."
+        },
+        "transientsOnFocusedOnly": {
+          "type": "boolean",
+          "default": true,
+          "description": "With monitors = \"all\", show notifications and OSDs on the focused monitor only."
+        },
+        "expandOnHoverDelayMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000,
+          "default": 300,
+          "description": "How long the pointer rests on the island before it expands."
+        },
+        "shadow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Drop shadow under the expanded island."
+        }
+      }
+    },
+    "font": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "default": "Roboto Flex",
+          "description": "Font family for all island text."
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 3,
+          "default": 1,
+          "description": "Multiplier applied to every text size."
+        }
+      }
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "false makes every transition instant."
+        },
+        "speed": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "default": 1,
+          "description": "Duration multiplier: 2 is twice as slow, 0.5 twice as fast."
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "idle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clockFormat": {
+              "type": "string",
+              "minLength": 1,
+              "default": "HH:mm",
+              "description": "Qt date/time format, e.g. \"HH:mm\" or \"h:mm AP\"."
+            }
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "priority": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 20 },
+            "preferredPlayers": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 },
+              "default": [],
+              "description": "MPRIS player names to prefer, in order, e.g. [\"spotify\", \"mpv\"]."
+            }
+          }
+        },
+        "notifications": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "priority": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 40 },
+            "timeoutMs": { "type": "integer", "minimum": 500, "maximum": 60000, "default": 5000 },
+            "doNotDisturb": { "type": "boolean", "default": false }
+          }
+        },
+        "osd": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "priority": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 30 },
+            "timeoutMs": { "type": "integer", "minimum": 200, "maximum": 10000, "default": 1500 }
+          }
+        },
+        "battery": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "lowThreshold": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 15,
+              "description": "Percentage at or below which the island turns red."
+            },
+            "chargingTimeoutMs": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 60000,
+              "default": 3000,
+              "description": "How long the Charging state shows after plugging in."
+            }
+          }
+        },
+        "launcher": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "modes": {
+              "type": "array",
+              "items": { "enum": ["apps", "windows", "clipboard", "emoji", "run"] },
+              "default": ["apps", "windows", "clipboard", "emoji", "run"],
+              "description": "Launcher modes, in tab order."
+            }
+          }
+        },
+        "dashboard": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "tiles": {
+              "type": "array",
+              "items": { "enum": ["wifi", "bluetooth", "dnd", "nightlight"] },
+              "default": ["wifi", "bluetooth", "dnd", "nightlight"],
+              "description": "Quick-setting tiles, in order."
+            }
+          }
+        }
+      }
+    }
+  }
+}
