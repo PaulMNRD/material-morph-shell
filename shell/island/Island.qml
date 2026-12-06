@@ -4,18 +4,21 @@ import Quickshell.Wayland
 import qs.core
 
 // One island per screen: a layer-shell surface hanging from the top edge.
-// Only the visible island receives input (see `mask`); the rest of the
-// surface is transparent and click-through.
+// It shows the current provider's form and takes that form's size. Only the
+// visible island receives input (see `mask`); the rest of the surface is
+// transparent and click-through.
 PanelWindow {
     id: root
 
     required property ShellScreen modelData
+    readonly property IslandForm form: content.item as IslandForm
 
     screen: modelData
 
     anchors.top: true
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
+    visible: Theme.ready
 
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.namespace: "material-morph-shell"
@@ -43,10 +46,24 @@ PanelWindow {
 
         x: Tokens.island.outlineWidth
         y: Tokens.island.topMargin
-        width: Tokens.size.idleWidth
-        height: Tokens.size.idleHeight
-        radius: Tokens.radius.full(island.height)
+        width: root.form?.implicitWidth ?? Tokens.size.idleWidth
+        height: root.form?.implicitHeight ?? Tokens.size.idleHeight
+        radius: root.form?.islandRadius ?? Tokens.radius.full(height)
         color: Theme.m3surface
         clip: true
+
+        Loader {
+            id: content
+
+            anchors.fill: parent
+            sourceComponent: IslandState.current?.compactComponent ?? null
+        }
+
+        Binding {
+            target: root.form
+            property: "screen"
+            value: root.screen
+            when: root.form !== null
+        }
     }
 }
